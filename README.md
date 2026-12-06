@@ -4,7 +4,9 @@
 
 # BeamIPA
 
-**BeamIPA** is a native macOS utility for wirelessly signing, installing, and refreshing `.ipa` apps on **Apple TV (tvOS)**, **iPhone (iOS)**, and **iPad (iPadOS)**—built to make 7-day Personal Team sideloading simple, reliable, and automated.
+**BeamIPA** is a desktop utility for **macOS** and **Windows** for wirelessly signing, installing, and refreshing `.ipa` apps on **Apple TV (tvOS)**, **iPhone (iOS)**, and **iPad (iPadOS)**—built to make 7-day Personal Team sideloading simple, reliable, and automated.
+
+> **Note:** Both the macOS and Windows applications are distributed here as closed-source prebuilt releases. Download directly from [beamipa.app](https://beamipa.app) or the [Releases](../../releases) page.
 
 ---
 
@@ -71,23 +73,30 @@
 
 ## Requirements
 
-- **Mac:** Apple Silicon (`arm64`) Mac (current release built with `LSMinimumSystemVersion` `27.2`).
-- **Target Device:** **Apple TV (tvOS)**, **iPhone (iOS)**, or **iPad (iPadOS)** on the same local Wi-Fi network (or connected via USB for initial pairing).
+- **macOS:** Universal (`arm64` Apple Silicon + `x86_64` Intel) on **macOS 15 Sequoia or newer**.
+- **Windows:** **Windows 10 / 11 (x64)** with **Apple Devices** (or iTunes) for USB `usbmuxd` support and **Bonjour** for wireless Apple TV discovery. Includes built-in Anisette v4 and `zsign.exe`.
+- **Target Device:** **Apple TV (tvOS 14+)**, **iPhone (iOS 14+)**, or **iPad (iPadOS 14+)** on the same local Wi-Fi network (or connected via USB for initial pairing).
   - On **iOS / iPadOS 16+**, **Developer Mode** must be enabled (**Settings → Privacy & Security → Developer Mode**).
 - **Apple Account:** A free Apple ID (Personal Team) or paid Apple Developer account.
   - *Free Apple ID limits:* Apple enforces a **3 active sideloaded apps per device** cap, **10 App IDs per rolling 7-day window**, and a **7-day signature expiration** (which BeamIPA tracks and helps you refresh).
 - **Provisioning Backend (choose one):**
-  - **Apple ID + Anisette (No Xcode required):** Access to an Anisette v3 server (via the built-in server list or a self-hosted Anisette v3 instance).
-  - **Xcode Automatic Provisioning (Optional):** Xcode installed and signed into an Apple Account (**Xcode → Settings → Accounts**), with your target device registered to your team at least once.
+  - **Apple ID + Anisette (No Xcode required — works on Mac & Windows):** Sign in with your Apple ID + built-in Anisette.
+  - **Xcode Automatic Provisioning (Optional, macOS):** Xcode installed and signed into an Apple Account (**Xcode → Settings → Accounts**), with your target device registered to your team at least once.
 
 ---
 
 ## Installation
 
-1. Download **`BeamIPA-1.3.dmg`** from this repository or the [Releases](../../releases) page.
+### macOS
+1. Download **`BeamIPA-1.20.dmg`** from [beamipa.app](https://beamipa.app) or the [Releases](../../releases) page (or install via `brew install --cask nonenoobgamer-lab/beamipa/beamipa`).
 2. Open the `.dmg` and drag **BeamIPA.app** into your **Applications** folder.
 3. Launch **BeamIPA** from Applications.
    - *Note:* If macOS Gatekeeper warns that the app is from an unidentified developer, right-click (Control-click) **BeamIPA.app** → **Open** → **Open**, or allow it in **System Settings → Privacy & Security**.
+
+### Windows (10 / 11 x64)
+1. Download **`BeamIPA-Windows-1.20.5-x64-setup.exe`** (or **`BeamIPA-Windows-1.20.5-x64-portable.zip`**) from [beamipa.app](https://beamipa.app) or the [Releases](../../releases) page.
+2. Run the setup installer (or extract the portable `.zip` and launch `BeamIPA.exe`).
+3. Install the **Apple Devices** app (Microsoft Store) or iTunes + **Bonjour** if sideloading to iPhone/iPad over USB, and run the built-in **Readiness** check inside BeamIPA.
 
 ---
 
