@@ -24,6 +24,12 @@
 
 ## Version Notes
 
+### v1.21 (macOS 1.21 & Windows 1.21.0)
+- **Pre-Flight IPA Inspector:** Inspect `.ipa` entitlements, bundle ID, minimum iOS version, embedded extensions/plugins, and estimated App ID slots before signing.
+- **Cloud Feeds & Presets Sync:** Sync custom AltStore IPA feeds, signing presets, and App ID usage snapshots with your `beamipa.app` account.
+- **7-Day Expiry Alerts & Platform Tracking:** Automatic expiration reminders, one-click refresh workflows, and macOS/Windows dashboard analytics.
+- **Log Doctor Error Decoder:** Plain-English explanations and fix steps for common signing, pairing, and install errors.
+
 ### v1.3
 - **Build `.ipa` from GitHub Clone (Pro Feature):** Clone GitHub Xcode source repositories or `.ipa` patcher repos (such as `Exaphis/mutube`), cache base `.ipa` inputs, build natively, sign, and beam to your device—with commit-based update detection and one-click **Rebuild IPA**.
 - **Native In-App Update & Relaunch:** Downloads, mounts, installs, and relaunches new BeamIPA releases directly inside the app.
@@ -88,13 +94,13 @@
 ## Installation
 
 ### macOS
-1. Download **`BeamIPA-1.20.dmg`** from [beamipa.app](https://beamipa.app) or the [Releases](../../releases) page (or install via `brew install --cask nonenoobgamer-lab/beamipa/beamipa`).
+1. Download **`BeamIPA-1.21.dmg`** from [beamipa.app](https://beamipa.app) or the [Releases](../../releases) page (or install via `brew install --cask nonenoobgamer-lab/beamipa/beamipa`).
 2. Open the `.dmg` and drag **BeamIPA.app** into your **Applications** folder.
 3. Launch **BeamIPA** from Applications.
    - *Note:* If macOS Gatekeeper warns that the app is from an unidentified developer, right-click (Control-click) **BeamIPA.app** → **Open** → **Open**, or allow it in **System Settings → Privacy & Security**.
 
 ### Windows (10 / 11 x64)
-1. Download **`BeamIPA-Windows-1.20.5-x64-setup.exe`** (or **`BeamIPA-Windows-1.20.5-x64-portable.zip`**) from [beamipa.app](https://beamipa.app) or the [Releases](../../releases) page.
+1. Download **`BeamIPA-Windows-1.21.0-x64-setup.exe`** (or **`BeamIPA-Windows-1.21.0-x64-portable.zip`**) from [beamipa.app](https://beamipa.app) or the [Releases](../../releases) page.
 2. Run the setup installer (or extract the portable `.zip` and launch `BeamIPA.exe`).
 3. Install the **Apple Devices** app (Microsoft Store) or iTunes + **Bonjour** if sideloading to iPhone/iPad over USB, and run the built-in **Readiness** check inside BeamIPA.
 
