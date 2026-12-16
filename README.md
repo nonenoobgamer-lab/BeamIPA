@@ -74,13 +74,13 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ```
 
 **Manual Installer (`.dmg`):**
-1. Download **`BeamIPA-1.29.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-1.30.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Open the `.dmg` and drag **BeamIPA.app** into **Applications**.
 3. If macOS Gatekeeper warns on first launch, right-click **BeamIPA.app → Open**, or allow it in **System Settings → Privacy & Security**.
 
 ### Windows (`x64`)
 
-1. Download **`BeamIPA-Windows-1.29.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.29.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-Windows-1.30.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.30.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Run **BeamIPA Setup** (or extract the portable zip and open `BeamIPA.exe`).
 3. Install **Apple Devices** (Microsoft Store) or iTunes + **Bonjour**, then run the built-in **Readiness** check inside BeamIPA.
 
@@ -95,6 +95,11 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ---
 
 ## What's New
+
+### v1.30 (`macOS 1.30` & `Windows 1.30.0`)
+- **macOS `-22411` Anisette Rotation & `X-Apple-I-MD-LU` Fix:** Rotates away from rejected native/local Anisette providers when Apple GrandSlam returns `-22411` and synthesizes deterministic SHA-256 `X-Apple-I-MD-LU` digests when omitted.
+- **Windows Apple TV Manual-Pairing Discovery Fix:** Browses `_remotepairing-manual-pairing._tcp.local.` with service-priority port selection and IP merging instead of connecting to Companion Link ports (`49152`), resolving `device socket io failed`.
+- **Automatic mDNS Port Recovery & 6-Digit PIN Validation:** Re-probes live RemotePairing ports automatically on socket I/O failures and validates 6-digit Apple TV PINs safely without panics.
 
 ### v1.29 (`macOS 1.29` & `Windows 1.29.0`)
 - **In-Depth Error Code Telemetry & Dev Portal Exception Stream:** Automatically reports PII-scrubbed exceptions, operations, and extracted raw error codes across macOS & Windows.
