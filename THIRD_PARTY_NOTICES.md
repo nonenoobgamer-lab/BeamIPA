@@ -1,6 +1,6 @@
 # Third-Party Notices & Open-Source Acknowledgments
 
-BeamIPA includes open-core components authored by `nonenoobgamer-lab` (`airsign-adi`, `AirSignCore`, dual-licensed `MIT OR Apache-2.0`) as well as the following third-party open-source software:
+BeamIPA includes open-core components authored by `nonenoobgamer-lab` (`beamipa-adi`, `BeamIPACore`, dual-licensed `MIT OR Apache-2.0`) as well as the following third-party open-source software:
 
 ---
 

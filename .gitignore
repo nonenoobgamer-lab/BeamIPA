@@ -2,4 +2,4 @@
 .build/
 .swiftpm/
 target/
-Packages/airsign-adi/target/
+Packages/beamipa-adi/target/

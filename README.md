@@ -34,8 +34,8 @@ BeamIPA follows an **open-core model**:
 
 | Layer | License / Visibility | Contents |
 | :--- | :--- | :--- |
-| **`Packages/airsign-adi`** | **MIT** (Public Open Core) | Clean-room Rust `ADIProxy` trait, in-process ARM64/x86_64 ELF64 loader, and POSIX/Bionic ABI bridge for macOS & Windows (replaces vendored `omnisette` / `android-loader`). |
-| **`Packages/AirSignCore`** | **MIT** (Public Open Core) | Core Swift signing pipeline, IPA extension stripper (`PlugIns`/`Watch`), Bundle ID rewriter, GrandSlam SRP-6a authentication, Apple TV/iOS pairing, GitHub `.ipa` fetcher, and `airsign-cli`. |
+| **`Packages/beamipa-adi`** | **MIT** (Public Open Core) | Clean-room Rust `ADIProxy` trait, in-process ARM64/x86_64 ELF64 loader, and POSIX/Bionic ABI bridge for macOS & Windows (replaces vendored `omnisette` / `android-loader`). |
+| **`Packages/BeamIPACore`** | **MIT** (Public Open Core) | Core Swift signing pipeline, IPA extension stripper (`PlugIns`/`Watch`), Bundle ID rewriter, GrandSlam SRP-6a authentication, Apple TV/iOS pairing, GitHub `.ipa` fetcher, and `beamipa-cli`. |
 | **`Scripts/build-deps.sh`** | **MIT** (Public Open Core) | Reproducible dependency build script for native libraries (`OpenSSL 3.4.0`, `zsign`, `idevice-ffi`). |
 | **Desktop UI, Pro & Anisette v4** | **Proprietary** (Prebuilt Releases) | macOS SwiftUI & Windows Tauri desktop UIs, `AnisetteV4` runtime, Pro tools (`GitHubIPABuilder`, `ProIPACustomizer`, 70+ app IPA Store, App Stacks, Web Queue), and `beamipa.app`. |
 
@@ -50,7 +50,7 @@ Third-party permissive components (`zsign` MIT, `idevice` MIT, `OpenSSL 3.4.0` A
 | Capability | Details |
 | :--- | :--- |
 | **Apple TV First-Class Support** | Wireless LAN / CoreDevice discovery + **Pair by IP** with on-screen 4-digit Apple TV PIN pairing out of the box. |
-| **Clean-Room Local Anisette v4 & Xcode** | Built-in loopback Anisette v4 (`127.0.0.1:6969`, backed by clean-room `airsign-adi`) on macOS & Windows—zero Xcode required—plus optional Xcode Automatic Provisioning on macOS. |
+| **Clean-Room Local Anisette v4 & Xcode** | Built-in loopback Anisette v4 (`127.0.0.1:6969`, backed by clean-room `beamipa-adi`) on macOS & Windows—zero Xcode required—plus optional Xcode Automatic Provisioning on macOS. |
 | **Web-to-Desktop Install Queue** | Queue GitHub `.ipa` repos, direct `.ipa` URLs, or AltStore feeds from your phone on **[beamipa.app](https://beamipa.app/install)** — pulled automatically by your desktop app. |
 | **GitHub Repo Linking & Updates** | Paste any GitHub repo or `.git` URL to fetch `.ipa` releases, detect outdated installs, and beam updates in place. |
 | **Personal Team Guardrails** | Tracks Apple's 3-app active device cap and 10 App IDs / 7-day limit, strips `PlugIns` & `Watch` extensions, and sends tiered expiration reminders (`48h`, `36h`, `12h`, `0h`). |
@@ -62,8 +62,8 @@ Third-party permissive components (`zsign` MIT, `idevice` MIT, `OpenSSL 3.4.0` A
 
 | Platform | Architecture / OS | Requirements | Signing Engine |
 | :--- | :--- | :--- | :--- |
-| **macOS** | Universal (`arm64` Apple Silicon + `x86_64` Intel) on **macOS 15 Sequoia+** | Optional: Xcode (only for Xcode Automatic Provisioning mode) | Built-in Anisette v4 (`airsign-adi`) + Xcode `xcodebuild` + `zsign` |
-| **Windows** | **Windows 10 / 11 (x64)** | **Apple Devices** (or iTunes) + **Bonjour** for USB / Apple TV discovery | Built-in Anisette v4 (`airsign-adi`) + `zsign.exe` |
+| **macOS** | Universal (`arm64` Apple Silicon + `x86_64` Intel) on **macOS 15 Sequoia+** | Optional: Xcode (only for Xcode Automatic Provisioning mode) | Built-in Anisette v4 (`beamipa-adi`) + Xcode `xcodebuild` + `zsign` |
+| **Windows** | **Windows 10 / 11 (x64)** | **Apple Devices** (or iTunes) + **Bonjour** for USB / Apple TV discovery | Built-in Anisette v4 (`beamipa-adi`) + `zsign.exe` |
 | **Targets** | **tvOS 14+**, **iOS 14+**, **iPadOS 14+** | Same local Wi-Fi subnet (enable **Developer Mode** on iOS/iPadOS 16+) | 3 active apps / 10 App IDs per 7d on free Apple ID |
 
 ---
@@ -109,15 +109,15 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 
 ## Building the Open Core
 
-### Rust Clean-Room ADI (`Packages/airsign-adi`)
+### Rust Clean-Room ADI (`Packages/beamipa-adi`)
 ```bash
-cargo test --manifest-path Packages/airsign-adi/Cargo.toml
+cargo test --manifest-path Packages/beamipa-adi/Cargo.toml
 ```
 
-### Swift Core & CLI (`Packages/AirSignCore`)
+### Swift Core & CLI (`Packages/BeamIPACore`)
 ```bash
 ./Scripts/build-deps.sh
-swift test --package-path Packages/AirSignCore
+swift test --package-path Packages/BeamIPACore
 ```
 
 ---
@@ -125,9 +125,9 @@ swift test --package-path Packages/AirSignCore
 ## What's New
 
 ### v1.28 (`macOS 1.28` & `Windows 1.28.0`)
-- **Clean-Room Anisette v4 Runtime (`airsign-adi`):** Replaces vendored third-party ADI loader/proxy dependencies on both macOS and Windows with our clean-room Rust ELF64 loader, POSIX/Bionic ABI bridge, and `ADIProxy`.
+- **Clean-Room Anisette v4 Runtime (`beamipa-adi`):** Replaces vendored third-party ADI loader/proxy dependencies on both macOS and Windows with our clean-room Rust ELF64 loader, POSIX/Bionic ABI bridge, and `ADIProxy`.
 - **Banned Provisioning Profile Detection & Recovery:** Detects Apple Personal Team provisioning profile bans and directs users to clean burner Apple ID or manual `.p12` / `.mobileprovision` signing.
-- **Open-Core Release & Acknowledgments:** Publishes `Packages/airsign-adi`, `Packages/AirSignCore`, and `Scripts/build-deps.sh` under MIT, keeps Pro features proprietary, and adds an in-app **Open-Source Acknowledgments** viewer in Settings on macOS and Windows.
+- **Open-Core Release & Acknowledgments:** Publishes `Packages/beamipa-adi`, `Packages/BeamIPACore`, and `Scripts/build-deps.sh` under MIT, keeps Pro features proprietary, and adds an in-app **Open-Source Acknowledgments** viewer in Settings on macOS and Windows.
 
 <details>
 <summary><strong>Full Release Archive</strong></summary>
