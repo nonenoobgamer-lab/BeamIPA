@@ -1,0 +1,21 @@
+[package]
+name = "airsign-adi"
+version = "0.1.0"
+edition = "2021"
+description = "Clean-room ADI proxy trait + StoreServicesCore ELF64 FFI backend"
+license = "MIT OR Apache-2.0"
+
+[features]
+# No-op compatibility shim: the consumer's Cargo.toml declares
+# `features = ["async"]` on the (renamed) dependency; this keeps that line valid.
+async = []
+
+[dependencies]
+libc = "0.2"
+rand = "0.8"
+
+[[bin]]
+name = "adi-validate"
+path = "src/bin/adi_validate.rs"
+
+[dev-dependencies]
