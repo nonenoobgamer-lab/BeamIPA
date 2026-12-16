@@ -1,4 +1,0 @@
-module CIdevice {
-    header "CIdevice.h"
-    export *
-}
