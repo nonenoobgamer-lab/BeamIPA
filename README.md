@@ -74,13 +74,13 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ```
 
 **Manual Installer (`.dmg`):**
-1. Download **`BeamIPA-1.28.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-1.29.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Open the `.dmg` and drag **BeamIPA.app** into **Applications**.
 3. If macOS Gatekeeper warns on first launch, right-click **BeamIPA.app → Open**, or allow it in **System Settings → Privacy & Security**.
 
 ### Windows (`x64`)
 
-1. Download **`BeamIPA-Windows-1.28.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.28.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-Windows-1.29.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.29.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Run **BeamIPA Setup** (or extract the portable zip and open `BeamIPA.exe`).
 3. Install **Apple Devices** (Microsoft Store) or iTunes + **Bonjour**, then run the built-in **Readiness** check inside BeamIPA.
 
@@ -95,6 +95,11 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ---
 
 ## What's New
+
+### v1.29 (`macOS 1.29` & `Windows 1.29.0`)
+- **In-Depth Error Code Telemetry & Dev Portal Exception Stream:** Automatically reports PII-scrubbed exceptions, operations, and extracted raw error codes across macOS & Windows.
+- **Clickable Error Code Troubleshooting Pills:** Error banners and modal sheets display clickable `BEAM-*` pills opening their exact anchored section on **[beamipa.app/troubleshooting](https://beamipa.app/troubleshooting)**.
+- **Separate Open-Core Repository ([BeamIPA-Core](https://github.com/nonenoobgamer-lab/BeamIPA-Core)) & Explicit Dual Licensing:** Both macOS & Windows distributions carry proprietary licenses while MIT open-core modules live separately in `BeamIPA-Core`.
 
 ### v1.28 (`macOS 1.28` & `Windows 1.28.0`)
 - **Separate Open-Core Repository ([BeamIPA-Core](https://github.com/nonenoobgamer-lab/BeamIPA-Core)):** Publishes clean-room `Packages/beamipa-adi`, `Packages/BeamIPACore`, `beamipa-cli`, and `Scripts/build-deps.sh` under the **MIT License** in its own dedicated repo, cross-linked with the main BeamIPA distributions and [beamipa.app](https://beamipa.app/security#open-core).
