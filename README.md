@@ -74,13 +74,13 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ```
 
 **Manual Installer (`.dmg`):**
-1. Download **`BeamIPA-1.30.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-1.31.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Open the `.dmg` and drag **BeamIPA.app** into **Applications**.
 3. If macOS Gatekeeper warns on first launch, right-click **BeamIPA.app → Open**, or allow it in **System Settings → Privacy & Security**.
 
 ### Windows (`x64`)
 
-1. Download **`BeamIPA-Windows-1.30.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.30.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-Windows-1.31.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.31.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Run **BeamIPA Setup** (or extract the portable zip and open `BeamIPA.exe`).
 3. Install **Apple Devices** (Microsoft Store) or iTunes + **Bonjour**, then run the built-in **Readiness** check inside BeamIPA.
 
@@ -95,6 +95,11 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ---
 
 ## What's New
+
+### v1.31 (`macOS 1.31` & `Windows 1.31.0`)
+- **Windows Anisette Rotation & `X-Apple-I-MD-LU` Fallback:** Adds SHA-256 local-user digest fallback and 5-attempt rotation across `-22411`, `-22421`, `-36607`, and `HTTP 503` without skipping Anisette v3 pool mirrors (`Windows 1.31.0`).
+- **App-Specific Password Pre-Check:** Warns inline when a `xxxx-xxxx-xxxx-xxxx` App-Specific Password is entered before contacting Apple GrandSlam (`macOS 1.31` & `Windows 1.31.0`).
+- **Seamless Sign-In Prompt Before Signing:** Opens Apple ID sign-in cleanly when unauthenticated across desktop entrypoints without logging `no_auth` signing errors.
 
 ### v1.30 (`macOS 1.30` & `Windows 1.30.0`)
 - **macOS `-22411` Anisette Rotation & `X-Apple-I-MD-LU` Fix:** Rotates away from rejected native/local Anisette providers when Apple GrandSlam returns `-22411` and synthesizes deterministic SHA-256 `X-Apple-I-MD-LU` digests when omitted.
