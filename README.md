@@ -74,13 +74,13 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ```
 
 **Manual Installer (`.dmg`):**
-1. Download **`BeamIPA-1.31.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-1.32.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Open the `.dmg` and drag **BeamIPA.app** into **Applications**.
 3. If macOS Gatekeeper warns on first launch, right-click **BeamIPA.app → Open**, or allow it in **System Settings → Privacy & Security**.
 
 ### Windows (`x64`)
 
-1. Download **`BeamIPA-Windows-1.31.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.31.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-Windows-1.32.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.32.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Run **BeamIPA Setup** (or extract the portable zip and open `BeamIPA.exe`).
 3. Install **Apple Devices** (Microsoft Store) or iTunes + **Bonjour**, then run the built-in **Readiness** check inside BeamIPA.
 
@@ -95,6 +95,11 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ---
 
 ## What's New
+
+### v1.32 (`macOS 1.32` & `Windows 1.32.0`)
+- **Two-Step Apple TV 6-Digit PIN Pairing:** Connects to Apple TV RemotePairing first so your Apple TV displays its live 6-digit PIN, then prompts and submits it interactively—eliminating `missing server proof in SRP response` errors across macOS (`1.32`) & Windows (`1.32.0`).
+- **Session-Expired (`1100`) & Team ID Auto-Resolution:** Automatically clears expired Apple ID sessions on `(1100)` so you can re-authenticate cleanly, and resolves Team IDs before Xcode provisioning profile generation.
+- **Localized `-22410` Anisette Rotation:** Rotates across Anisette servers on GrandSlam `-22410` failures across all locales.
 
 ### v1.31 (`macOS 1.31` & `Windows 1.31.0`)
 - **Windows Anisette Rotation & `X-Apple-I-MD-LU` Fallback:** Adds SHA-256 local-user digest fallback and 5-attempt rotation across `-22411`, `-22421`, `-36607`, and `HTTP 503` without skipping Anisette v3 pool mirrors (`Windows 1.31.0`).
