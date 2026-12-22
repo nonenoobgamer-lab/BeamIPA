@@ -75,13 +75,13 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ```
 
 **Manual Installer (`.dmg`):**
-1. Download **`BeamIPA-1.33.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-1.34.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Open the `.dmg` and drag **BeamIPA.app** into **Applications**.
 3. If macOS Gatekeeper warns on first launch, right-click **BeamIPA.app → Open**, or allow it in **System Settings → Privacy & Security**.
 
 ### Windows (`x64`)
 
-1. Download **`BeamIPA-Windows-1.33.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.33.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-Windows-1.34.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.34.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Run **BeamIPA Setup** (or extract the portable zip and open `BeamIPA.exe`).
 3. Install **Apple Devices** (Microsoft Store) or iTunes + **Bonjour**, then run the built-in **Readiness** check inside BeamIPA.
 
@@ -96,6 +96,10 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ---
 
 ## What's New
+
+### v1.34 (`macOS 1.34` & `Windows 1.34.0`)
+- **Live Auto-Resign Lead Window Updates (Pro):** Adjusting your Refresh Lead Window (`6h–144h`) immediately updates app row countdowns, urgency colors, footer rule labels, and background scheduler thresholds across macOS (`1.34`) & Windows (`1.34.0`).
+- **Synced Sign-Alert Reminder Emails:** App expiry email reminders and `beamipa.app/account` alert timing now use your configured lead window instead of a fixed 36h/48h cutoff.
 
 ### v1.33 (`macOS 1.33` & `Windows 1.33.0`)
 - **App Data Backup & Restore (Pro):** Back up and restore app `/Documents` and non-cache `/Library` data over `house_arrest` AFC across 7-day re-signs or Apple ID switches, with optional automatic backup before re-sign.
