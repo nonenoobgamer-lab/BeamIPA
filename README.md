@@ -38,7 +38,7 @@ BeamIPA combines proprietary macOS and Windows desktop distributions with a **se
 | Component | Repository | License | Contents |
 | :--- | :--- | :--- | :--- |
 | **BeamIPA Open Core** | **[nonenoobgamer-lab/BeamIPA-Core](https://github.com/nonenoobgamer-lab/BeamIPA-Core)** | **MIT** *(packages `MIT OR Apache-2.0`)* | Clean-room Rust `beamipa-adi` (`ADIProxy` + ELF64 loader + POSIX/Bionic ABI bridge), `BeamIPACore` Swift signing/pairing/catalog framework + `beamipa-cli`, and `Scripts/build-deps.sh`. |
-| **BeamIPA macOS & Windows Releases** | **[nonenoobgamer-lab/BeamIPA](https://github.com/nonenoobgamer-lab/BeamIPA)** *(this repo)* | **[Proprietary / All Rights Reserved](LICENSE)** | Prebuilt macOS Universal (`.dmg`) & Windows x64 (`.exe` / `.zip`) installers, desktop UIs, built-in `AnisetteV4` runtime, Pro features (`GitHubIPABuilder`, `ProIPACustomizer`, IPA Store, App Stacks, Web Queue), and `beamipa.app`. Governed by **[beamipa.app/terms](https://beamipa.app/terms)**. |
+| **BeamIPA macOS & Windows Releases** | **[nonenoobgamer-lab/BeamIPA](https://github.com/nonenoobgamer-lab/BeamIPA)** *(this repo)* | **[Proprietary / All Rights Reserved](LICENSE)** | Prebuilt macOS Universal (`.dmg`) & Windows x64 (`.exe` / `.zip`) installers, desktop UIs, built-in `AnisetteV4` runtime, Pro suite (`GitHubIPABuilder`, `ProIPACustomizer` v2, Encrypted `.p12` Vault, App Backups, Batch Beam, Crash Logs/Syslog & Mach-O Preflight), IPA Store, App Stacks, Web Queue, and `beamipa.app`. Governed by **[beamipa.app/terms](https://beamipa.app/terms)**. |
 | **Bundled Third-Party Engines** | Listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | **MIT / Apache-2.0** | `zsign` (MIT), `idevice` / `idevice-ffi` (MIT), `OpenSSL 3.4.0` (Apache-2.0). |
 
 ---
@@ -54,7 +54,8 @@ BeamIPA combines proprietary macOS and Windows desktop distributions with a **se
 | **Web-to-Desktop Install Queue** | Queue GitHub `.ipa` repos, direct `.ipa` URLs, or AltStore feeds from your phone on **[beamipa.app](https://beamipa.app/install)** — pulled automatically by your desktop app. |
 | **GitHub Repo Linking & Updates** | Paste any GitHub repo or `.git` URL to fetch `.ipa` releases, detect outdated installs, and beam updates in place. |
 | **Personal Team Guardrails** | Tracks Apple's 3-app active device cap and 10 App IDs / 7-day limit, strips `PlugIns` & `Watch` extensions, and sends tiered expiration reminders (`48h`, `36h`, `12h`, `0h`). |
-| **Pre-Flight Inspector & Log Doctor** | Inspect entitlements, Bundle IDs, extensions, and App ID costs before signing, plus clickable error-code troubleshooting links (`beamipa.app/troubleshooting`). |
+| **Pre-Flight Inspector & Log Doctor** | Inspect FairPlay encryption (`cryptid`), CPU slices, CydiaSubstrate/ElleKit links, entitlements, Bundle IDs, and device `.ips`/syslog logs, plus clickable troubleshooting pills (`beamipa.app/troubleshooting`). |
+| **Pro Power Suite** | App Data Backup & Restore across re-signs, IPA Customizer v2 (`.deb` unpacker, 120Hz unlock, Min OS clamp, patched `.ipa` export), Encrypted `.p12` Vault & Burner Apple ID Switcher, Batch Beam to multiple devices, Quiet Hours, and webhooks. |
 
 ---
 
@@ -74,13 +75,13 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ```
 
 **Manual Installer (`.dmg`):**
-1. Download **`BeamIPA-1.32.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-1.33.dmg`** from **[beamipa.app](https://beamipa.app)** or the **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Open the `.dmg` and drag **BeamIPA.app** into **Applications**.
 3. If macOS Gatekeeper warns on first launch, right-click **BeamIPA.app → Open**, or allow it in **System Settings → Privacy & Security**.
 
 ### Windows (`x64`)
 
-1. Download **`BeamIPA-Windows-1.32.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.32.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
+1. Download **`BeamIPA-Windows-1.33.0-x64-setup.exe`** (installer) or **`BeamIPA-Windows-1.33.0-x64-portable.zip`** (portable) from **[beamipa.app](https://beamipa.app)** or **[Latest Release](https://github.com/nonenoobgamer-lab/BeamIPA/releases/latest)**.
 2. Run **BeamIPA Setup** (or extract the portable zip and open `BeamIPA.exe`).
 3. Install **Apple Devices** (Microsoft Store) or iTunes + **Bonjour**, then run the built-in **Readiness** check inside BeamIPA.
 
@@ -95,6 +96,13 @@ brew install --cask nonenoobgamer-lab/beamipa/beamipa
 ---
 
 ## What's New
+
+### v1.33 (`macOS 1.33` & `Windows 1.33.0`)
+- **App Data Backup & Restore (Pro):** Back up and restore app `/Documents` and non-cache `/Library` data over `house_arrest` AFC across 7-day re-signs or Apple ID switches, with optional automatic backup before re-sign.
+- **IPA Customizer v2 (Pro):** Extract `.dylib` tweaks directly from Debian `.deb` packages, clamp `MinimumOSVersion`, unlock 120Hz ProMotion (`CADisableMinimumFrameDuration*`), and export patched `.ipa` bundles without immediately beaming.
+- **Encrypted `.p12` Vault & Burner Switcher (Pro):** Zero-knowledge `PBKDF2-HMAC-SHA256` + `AES-256-GCM` cloud vault synced between macOS and Windows for `.p12` certs, `.mobileprovision` profiles, saved burner Apple IDs, custom feeds, and webhook URLs—plus 1-click Apple ID switching.
+- **Multi-Device Batch Beam, Quiet Hours & Webhooks (Pro):** Beam an `.ipa` to multiple paired devices at once, schedule Quiet Hours & custom auto-refresh lead times, and send Discord/Slack/JSON auto-refresh webhooks.
+- **Live Crash Logs, Syslog & Mach-O Preflight (Pro):** Check `.ipa` FairPlay encryption (`cryptid`), CPU slices, and CydiaSubstrate/ElleKit dependencies pre-install, and inspect live device `.ips`/`.crash` reports and syslog streams.
 
 ### v1.32 (`macOS 1.32` & `Windows 1.32.0`)
 - **Two-Step Apple TV 6-Digit PIN Pairing:** Connects to Apple TV RemotePairing first so your Apple TV displays its live 6-digit PIN, then prompts and submits it interactively—eliminating `missing server proof in SRP response` errors across macOS (`1.32`) & Windows (`1.32.0`).
